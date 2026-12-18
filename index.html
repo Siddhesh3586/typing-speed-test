@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TypeDost — Typing Speed Test | Ungliyaan tez, galtiyaan kam</title>
+<meta name="description" content="Free typing speed test with live WPM, accuracy, a visual keyboard, best-score history and easy, hard and code modes. No sign-up, works on mobile.">
+<meta name="theme-color" content="#f4ead8">
+<meta property="og:title" content="TypeDost — Typing Speed Test">
+<meta property="og:description" content="Ungliyaan tez, galtiyaan kam. Test your WPM and accuracy in 15, 30 or 60 seconds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d2b26'/%3E%3Crect x='10' y='18' width='44' height='28' rx='6' fill='%23f4ead8'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23c6502e'/%3E%3Ccircle cx='32' cy='28' r='3' fill='%231d2b26'/%3E%3Ccircle cx='44' cy='28' r='3' fill='%231d2b26'/%3E%3Crect x='20' y='37' width='24' height='4' rx='2' fill='%23c6502e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="TypeDost home"><span class="brand-mark" aria-hidden="true">⌨</span> Type<b>Dost</b></a>
+  <div class="top-actions">
+    <span class="best-pill" id="bestPill" title="Your best WPM on this device">Best — WPM</span>
+    <button class="icon-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Toggle key sounds">🔇</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero reveal">
+    <p class="eyebrow">TYPING SPEED TEST · NO SIGN-UP</p>
+    <h1>Ungliyaan tez,<br><em>galtiyaan kam.</em></h1>
+    <p class="sub">Pick a time, tap the paper and start typing. Live WPM, accuracy and a keyboard that shows your next key — your scores stay saved on this device.</p>
+  </section>
+
+  <section class="controls reveal" aria-label="Test settings">
+    <div class="seg" role="group" aria-label="Duration">
+      <button type="button" data-time="15">15s</button>
+      <button type="button" data-time="30" class="active">30s</button>
+      <button type="button" data-time="60">60s</button>
+    </div>
+    <div class="seg" role="group" aria-label="Difficulty">
+      <button type="button" data-level="easy" class="active">Easy</button>
+      <button type="button" data-level="hard">Hard</button>
+      <button type="button" data-level="code">Code</button>
+      <button type="button" data-level="quotes">Quotes</button>
+    </div>
+  </section>
+
+  <section class="stats reveal" aria-label="Live stats">
+    <div class="stat"><span class="stat-num" id="wpmNow">0</span><span class="stat-label">WPM</span></div>
+    <div class="stat"><span class="stat-num" id="accNow">100%</span><span class="stat-label">Accuracy</span></div>
+    <div class="stat"><span class="stat-num" id="timeNow">30</span><span class="stat-label">Seconds left</span></div>
+    <div class="stat"><span class="stat-num" id="streakNow">0</span><span class="stat-label">Clean streak</span></div>
+  </section>
+
+  <section class="paper reveal" id="paper" tabindex="0" role="textbox" aria-label="Typing area. Click or tap, then type the text shown.">
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+    <p class="passage" id="passage" aria-hidden="true"></p>
+    <p class="sr-only" id="passageSr"></p>
+    <div class="focus-hint" id="focusHint">👆 Tap here and start typing — timer starts on your first key</div>
+    <input id="hiddenInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+  </section>
+
+  <div class="actions reveal">
+    <button class="btn primary" id="restartBtn" type="button">↻ Restart</button>
+    <button class="btn" id="newTextBtn" type="button">⇄ New text</button>
+    <span class="kbd-hint">Tip: <kbd>Tab</kbd> + <kbd>Enter</kbd> restarts fast</span>
+  </div>
+
+  <section class="keyboard reveal" id="keyboard" aria-hidden="true"></section>
+
+  <section class="result" id="result" hidden aria-live="polite">
+    <p class="eyebrow">YOUR RESULT</p>
+    <div class="result-main">
+      <div><span class="big-wpm" id="finalWpm">0</span><span class="big-unit"> WPM</span>
+      <p class="grade" id="grade"></p></div>
+      <div class="result-grid">
+        <div><b id="finalAcc">—</b><span>Accuracy</span></div>
+        <div><b id="finalRaw">—</b><span>Raw WPM</span></div>
+        <div><b id="finalChars">—</b><span>Correct / wrong</span></div>
+        <div><b id="finalBest">—</b><span>Personal best</span></div>
+      </div>
+    </div>
+    <p class="new-best" id="newBest" hidden>🏆 New personal best! Screenshot-worthy, bhai.</p>
+    <div class="actions">
+      <button class="btn primary" id="againBtn" type="button">One more round →</button>
+      <button class="btn" id="copyBtn" type="button">Copy result</button>
+    </div>
+  </section>
+
+  <section class="history reveal" aria-label="Recent results">
+    <div class="section-head"><h2>Recent rounds</h2><button class="link-btn" id="clearHistory" type="button">Clear</button></div>
+    <div class="bars" id="historyBars"></div>
+    <p class="empty" id="historyEmpty">No rounds yet — your last 10 scores will chart themselves here.</p>
+  </section>
+
+  <section class="tips reveal">
+    <h2>Speed badhane ke 4 nuskhe</h2>
+    <div class="tip-grid">
+      <article><span>01</span><h3>Accuracy pehle</h3><p>Galti sudhaarne mein jo time jaata hai, wahi speed khaata hai. Pehle saaf, phir tez.</p></article>
+      <article><span>02</span><h3>Keyboard mat dekho</h3><p>Screen pe nazar rakho. Neeche wala keyboard sirf next key dikhata hai — usi se seekho.</p></article>
+      <article><span>03</span><h3>Home row, hamesha</h3><p>Ungliyaan F aur J ke chhote ubhaar pe rakho. Har key ke baad wahin wapas.</p></article>
+      <article><span>04</span><h3>Roz 5 minute</h3><p>Ek lambi sitting se behtar hai roz ke chhote rounds. Streak hi asli speed hai.</p></article>
+    </div>
+    <p class="formula">How WPM is counted: (correct characters ÷ 5) ÷ minutes. Accuracy = correct keys ÷ all keys typed.</p>
+  </section>
+</main>
+
+<footer>Built by Siddhesh · Scores are stored only in your browser (localStorage) — nothing is uploaded.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
