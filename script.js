@@ -234,7 +234,7 @@ $("#newTextBtn").addEventListener("click", () => { reset(true); focusInput(); })
 $("#againBtn").addEventListener("click", () => { reset(true); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(focusInput, 350); });
 $("#copyBtn").addEventListener("click", async () => {
   const m = metrics();
-  const text = "⌨️ TypeDost pe mera score: " + m.wpm + " WPM, " + m.acc + "% accuracy (" + state.duration + "s, " + state.level + "). Tum kitna kar sakte ho?";
+  const text = "⌨️ TypeMetrics pe mera score: " + m.wpm + " WPM, " + m.acc + "% accuracy (" + state.duration + "s, " + state.level + "). Tum kitna kar sakte ho?";
   try { await navigator.clipboard.writeText(text); toast("Result copy ho gaya 📋"); }
   catch (e) { toast(text); }
 });

@@ -1,4 +1,4 @@
-# TypeDost — Typing Speed Test
+# TypeMetrics — Typing Speed Test
 
 "Ungliyaan tez, galtiyaan kam." A free, mobile-first typing speed test.
 
