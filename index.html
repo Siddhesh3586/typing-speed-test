@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TypeMetrics — Typing Speed Test | Ungliyaan tez, galtiyaan kam</title>
 <meta name="description" content="Free typing speed test with live WPM, accuracy, a visual keyboard, best-score history and easy, hard and code modes. No sign-up, works on mobile.">
-<meta name="theme-color" content="#f4ead8">
+<meta name="theme-color" content="#2b1d10">
 <meta property="og:title" content="TypeMetrics — Typing Speed Test">
 <meta property="og:description" content="Ungliyaan tez, galtiyaan kam. Test your WPM and accuracy in 15, 30 or 60 seconds.">
 <meta property="og:type" content="website">
@@ -44,12 +44,6 @@
     </div>
   </section>
 
-  <section class="stats reveal" aria-label="Live stats">
-    <div class="stat"><span class="stat-num" id="wpmNow">0</span><span class="stat-label">WPM</span></div>
-    <div class="stat"><span class="stat-num" id="accNow">100%</span><span class="stat-label">Accuracy</span></div>
-    <div class="stat"><span class="stat-num" id="timeNow">30</span><span class="stat-label">Seconds left</span></div>
-    <div class="stat"><span class="stat-num" id="streakNow">0</span><span class="stat-label">Clean streak</span></div>
-  </section>
 
   <section class="paper reveal" id="paper" tabindex="0" role="textbox" aria-label="Typing area. Click or tap, then type the text shown.">
     <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
@@ -57,6 +51,13 @@
     <p class="sr-only" id="passageSr"></p>
     <div class="focus-hint" id="focusHint">👆 Tap here and start typing — timer starts on your first key</div>
     <input id="hiddenInput" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1">
+  </section>
+
+  <section class="stats reveal" aria-label="Live stats">
+    <div class="stat"><span class="stat-num" id="wpmNow">0</span><span class="stat-label">WPM</span></div>
+    <div class="stat"><span class="stat-num" id="accNow">100%</span><span class="stat-label">Accuracy</span></div>
+    <div class="stat"><span class="stat-num" id="timeNow">30</span><span class="stat-label">Seconds left</span></div>
+    <div class="stat"><span class="stat-num" id="streakNow">0</span><span class="stat-label">Clean streak</span></div>
   </section>
 
   <div class="actions reveal">
